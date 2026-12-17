@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | LABIA.IA Agenda</title>
+    <link rel="icon" type="image/png" href="abc/iconenavegador.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body.login-page {
+            min-height: 100vh;
+            padding-top: 0;
+            display: grid;
+            place-items: center;
+            color: #f5fbff;
+            background:
+                radial-gradient(circle at top, rgba(0, 140, 255, 0.22), transparent 28%),
+                radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.08), transparent 24%),
+                linear-gradient(180deg, #07111b 0%, #020406 100%);
+        }
+
+        .login-shell {
+            width: min(100%, 1080px);
+            padding: 32px 20px;
+        }
+
+        .login-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .login-panel,
+        .login-card {
+            border-radius: 24px;
+            border: 1px solid rgba(156, 221, 255, 0.18);
+            background: linear-gradient(180deg, rgba(17, 24, 34, 0.98) 0%, rgba(8, 12, 18, 0.98) 100%);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+            backdrop-filter: blur(14px);
+        }
+
+        .login-panel {
+            padding: 28px;
+            display: grid;
+            gap: 18px;
+        }
+
+        .login-panel img {
+            width: 170px;
+        }
+
+        .login-panel h2,
+        .login-card h1,
+        .login-card strong,
+        .login-panel strong {
+            color: #ffffff;
+        }
+
+        .login-panel p,
+        .login-card p,
+        .login-tip li {
+            color: #d2dfec;
+            line-height: 1.6;
+        }
+
+        .login-card {
+            padding: 32px;
+        }
+
+        .login-card h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .login-actions {
+            display: grid;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .social-login-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            background: #0d131b;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .social-login-btn:hover {
+            transform: translateY(-1px);
+            border-color: rgba(0, 140, 255, 0.4);
+            box-shadow: 0 10px 24px rgba(0, 140, 255, 0.12);
+        }
+
+        .social-login-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .social-login-google span:first-child {
+            color: #7fc4ff;
+        }
+
+        .social-login-facebook span:first-child {
+            color: #7cb7ff;
+        }
+
+        .login-feedback {
+            min-height: 24px;
+            margin-top: 16px;
+            color: #9cddff;
+        }
+
+        .login-tip {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(156, 221, 255, 0.1);
+        }
+
+        .login-tip ul {
+            margin-top: 10px;
+            padding-left: 18px;
+        }
+
+        .login-links {
+            margin-top: 22px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .login-links a {
+            color: #9cddff;
+            text-decoration: none;
+        }
+
+        .login-links a:hover {
+            color: #d8f1ff;
+        }
+
+        @media (max-width: 768px) {
+            .login-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .login-card,
+            .login-panel {
+                padding: 22px;
+            }
+
+            .login-card h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body class="login-page">
+    <main class="login-shell">
+        <div class="login-layout">
+            <section class="login-panel">
+                <img src="abc/logolabiaiasemfundo.png" alt="Logo LABIA.IA">
+                <div>
+                    <p class="agendamento-kicker">Agenda com login social</p>
+                    <h2>Entre com Google ou Facebook</h2>
+                </div>
+                <p>Depois do login, o usuario acessa o painel da propria agenda, visualiza agendamentos e organiza os horarios criados na conta dele.</p>
+                <div class="agendamento-demo-calendar">
+                    <div class="agendamento-demo-topbar">
+                        <strong>O que aparece no painel</strong>
+                        <span>Area interna</span>
+                    </div>
+                    <div class="agendamento-demo-list">
+                        <div class="agendamento-demo-item">
+                            <span class="agendamento-demo-time">Lead</span>
+                            <div>
+                                <strong>Nome e contato</strong>
+                                <p>Informacoes do cliente agendado</p>
+                            </div>
+                        </div>
+                        <div class="agendamento-demo-item">
+                            <span class="agendamento-demo-time">Hora</span>
+                            <div>
+                                <strong>Dia e horario</strong>
+                                <p>Agenda organizada por faixa de horario</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="login-card">
+                <h1>Login da Agenda</h1>
+                <p>Use um provedor social para acessar a sua agenda. Este fluxo foi preparado para Netlify com autenticacao via Firebase Auth.</p>
+
+                <div class="login-actions">
+                    <button id="googleLoginBtn" class="social-login-btn social-login-google" type="button">
+                        <span>G</span>
+                        <span>Entrar com Google</span>
+                    </button>
+                    <button id="facebookLoginBtn" class="social-login-btn social-login-facebook" type="button">
+                        <span>f</span>
+                        <span>Entrar com Facebook</span>
+                    </button>
+                </div>
+
+                <p id="loginFeedback" class="login-feedback" aria-live="polite"></p>
+
+                <div class="login-tip">
+                    <strong>Antes de publicar</strong>
+                    <ul>
+                        <li>Ative Google e Facebook no Firebase Authentication.</li>
+                        <li>Adicione o dominio do site da Netlify em Authorized domains.</li>
+                        <li>Preencha o arquivo `auth-config.js` com as chaves reais do seu projeto.</li>
+                    </ul>
+                </div>
+
+                <div class="login-links">
+                    <a href="index.html#agendamento">Voltar para o site</a>
+                    <a href="painel.html">Abrir painel</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="auth-config.js"></script>
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            FacebookAuthProvider,
+            onAuthStateChanged,
+            signInWithPopup
+        } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+
+        const config = window.LABIA_AUTH_CONFIG?.firebaseConfig || {};
+        const redirectPath = window.LABIA_AUTH_CONFIG?.loginRedirect || 'painel.html';
+        const googleBtn = document.getElementById('googleLoginBtn');
+        const facebookBtn = document.getElementById('facebookLoginBtn');
+        const feedback = document.getElementById('loginFeedback');
+
+        const missingConfig = Object.values(config).some((value) => !value || String(value).includes('COLOQUE_'));
+
+        const setFeedback = (message) => {
+            if (feedback) feedback.textContent = message;
+        };
+
+        if (missingConfig) {
+            googleBtn.disabled = true;
+            facebookBtn.disabled = true;
+            setFeedback('Preencha o arquivo auth-config.js com as credenciais do Firebase para ativar o login social.');
+        } else {
+            const app = initializeApp(config);
+            const auth = getAuth(app);
+            const googleProvider = new GoogleAuthProvider();
+            const facebookProvider = new FacebookAuthProvider();
+            facebookProvider.addScope('email');
+
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    window.location.href = redirectPath;
+                }
+            });
+
+            const loginWithProvider = async (provider, providerName) => {
+                try {
+                    setFeedback(`Abrindo login com ${providerName}...`);
+                    await signInWithPopup(auth, provider);
+                } catch (error) {
+                    const message = error instanceof Error ? error.message : 'Falha ao autenticar.';
+                    setFeedback(`Nao foi possivel entrar com ${providerName}: ${message}`);
+                }
+            };
+
+            googleBtn.addEventListener('click', () => loginWithProvider(googleProvider, 'Google'));
+            facebookBtn.addEventListener('click', () => loginWithProvider(facebookProvider, 'Facebook'));
+        }
+    </script>
+</body>
+</html>

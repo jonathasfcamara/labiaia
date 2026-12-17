@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel da Agenda | LABIA.IA</title>
+    <link rel="icon" type="image/png" href="../abc/iconenavegador.png">
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body.painel-page {
+            padding-top: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top right, rgba(0, 140, 255, 0.16), transparent 26%),
+                linear-gradient(180deg, #020406 0%, #05080d 100%);
+        }
+
+        .painel-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 32px 20px 56px;
+        }
+
+        .painel-topbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            margin-bottom: 28px;
+            padding: 18px 22px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(10, 14, 20, 0.94);
+        }
+
+        .painel-user {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .painel-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 999px;
+            background: rgba(0, 140, 255, 0.16);
+            object-fit: cover;
+        }
+
+        .painel-user p,
+        .painel-card p,
+        .painel-empty {
+            color: #b0b0b0;
+        }
+
+        .painel-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .painel-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            background: #0d131b;
+            color: #fff;
+            text-decoration: none;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .painel-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+            gap: 24px;
+        }
+
+        .painel-card {
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: linear-gradient(180deg, rgba(16, 18, 24, 0.96) 0%, rgba(8, 10, 15, 0.96) 100%);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
+            padding: 24px;
+        }
+
+        .painel-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .painel-stat {
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .painel-stat strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.4rem;
+            color: #9cddff;
+        }
+
+        .painel-list {
+            display: grid;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .painel-item {
+            display: grid;
+            grid-template-columns: 88px 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 15px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .painel-item-time {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 58px;
+            border-radius: 12px;
+            background: rgba(0, 140, 255, 0.14);
+            color: #9cddff;
+            font-weight: 700;
+        }
+
+        .painel-feedback {
+            min-height: 24px;
+            margin-top: 18px;
+            color: #9cddff;
+        }
+
+        @media (max-width: 768px) {
+            .painel-topbar,
+            .painel-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .painel-topbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .painel-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="painel-page">
+    <main class="painel-shell">
+        <section class="painel-topbar">
+            <div class="painel-user">
+                <img id="userAvatar" class="painel-avatar" src="../abc/iconenavegador.png" alt="Avatar do usuario">
+                <div>
+                    <p class="agendamento-kicker">Area interna da agenda</p>
+                    <h1 id="userName">Carregando usuario...</h1>
+                    <p id="userEmail">Validando sessao...</p>
+                </div>
+            </div>
+
+            <div class="painel-actions">
+                <a href="../index.html#agendamento" class="painel-btn">Voltar ao site</a>
+                <button id="logoutBtn" class="painel-btn" type="button">Sair</button>
+            </div>
+        </section>
+
+        <section class="painel-grid">
+            <article class="painel-card">
+                <h2>Sua agenda criada</h2>
+                <p>Este painel mostra um exemplo da agenda do usuario autenticado. Aqui voce pode trocar depois por dados reais do banco ou da API que for usar.</p>
+
+                <div class="painel-stats">
+                    <div class="painel-stat">
+                        <strong>12</strong>
+                        <span>Agendamentos</span>
+                    </div>
+                    <div class="painel-stat">
+                        <strong>4</strong>
+                        <span>Hoje</span>
+                    </div>
+                    <div class="painel-stat">
+                        <strong>3</strong>
+                        <span>Confirmados</span>
+                    </div>
+                </div>
+
+                <p class="painel-feedback">Fluxo ativo com login social. Depois, podemos ligar este painel aos seus dados reais.</p>
+            </article>
+
+            <article class="painel-card">
+                <h2>Agendamentos da sua agenda</h2>
+                <div class="painel-list">
+                    <div class="painel-item">
+                        <span class="painel-item-time">09:00</span>
+                        <div>
+                            <strong>Mariana Souza</strong>
+                            <p>Demonstracao da plataforma • Segunda-feira • WhatsApp</p>
+                        </div>
+                    </div>
+                    <div class="painel-item">
+                        <span class="painel-item-time">14:00</span>
+                        <div>
+                            <strong>Clinica Vitta</strong>
+                            <p>Implantacao do agente IA • Quarta-feira • Google Meet</p>
+                        </div>
+                    </div>
+                    <div class="painel-item">
+                        <span class="painel-item-time">16:30</span>
+                        <div>
+                            <strong>Studio Prime</strong>
+                            <p>Landing page + automacao • Sexta-feira • Reuniao online</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="../auth-config.js"></script>
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+        import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+
+        const config = window.LABIA_AUTH_CONFIG?.firebaseConfig || {};
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userName = document.getElementById('userName');
+        const userEmail = document.getElementById('userEmail');
+        const userAvatar = document.getElementById('userAvatar');
+        const missingConfig = Object.values(config).some((value) => !value || String(value).includes('COLOQUE_'));
+
+        if (missingConfig) {
+            window.location.href = '../login/index.html';
+        } else {
+            const app = initializeApp(config);
+            const auth = getAuth(app);
+
+            onAuthStateChanged(auth, (user) => {
+                if (!user) {
+                    window.location.href = '../login/index.html';
+                    return;
+                }
+
+                userName.textContent = user.displayName || 'Usuario autenticado';
+                userEmail.textContent = user.email || 'Sem email informado';
+
+                if (user.photoURL) {
+                    userAvatar.src = user.photoURL;
+                }
+            });
+
+            logoutBtn.addEventListener('click', async () => {
+                await signOut(auth);
+                window.location.href = '../login/index.html';
+            });
+        }
+    </script>
+</body>
+</html>
