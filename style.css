@@ -187,7 +187,7 @@ h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 20px; }
     justify-content: center;
     align-items: flex-end;
     gap: 40px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     touch-action: auto;
 }
 
@@ -719,8 +719,8 @@ h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 20px; }
 
 /* --- LOGO COM ANIMAÇÃO FADE-IN + DELAY (WEB/DESKTOP) --- */
 #logoprincipal img { 
-    width: 42%; 
-    max-width: 315px; 
+    width: 64%;
+    max-width: 460px;
     display: block; 
     margin-left: auto; 
     opacity: 0; 
@@ -2042,5 +2042,742 @@ footer p, footer a {
 
     .prompt-gerado-output {
         min-height: 280px;
+    }
+}
+
+/* Correções LABIA.IA (17/12/2026): teste no topo, planos em texto e observação da implementação */
+.hero-teste {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    opacity: 0.95;
+}
+.plano-texto {
+    text-align: center;
+    margin-top: 24px;
+    padding: 0 16px 4px;
+}
+.plano-texto h3 {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #9a9a9a;
+}
+.plano-texto p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #707070;
+    opacity: 1;
+}
+.planos-obs {
+    text-align: center;
+    max-width: 760px;
+    margin: 22px auto 0;
+    padding: 0 16px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #666666;
+    opacity: 1;
+}
+
+/* No computador, os planos ficam lado a lado; no celular continuam empilhados. */
+@media (min-width: 769px) {
+    .planos-container {
+        flex-wrap: nowrap;
+        gap: clamp(20px, 3vw, 40px);
+    }
+
+    .plano,
+    .plano-premium {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 290px;
+    }
+
+    .plano img,
+    .plano-premium img {
+        width: 100%;
+    }
+}
+
+/* Reset legacy card offsets so text remains visible. */
+.plano[data-plan="basico"] .plano-visual,
+.plano[data-plan="intermediario"] .plano-visual,
+.plano[data-plan="basico"] .btn-group,
+.plano[data-plan="intermediario"] .btn-group {
+    transform: none;
+}
+
+.plano-texto h3 {
+    line-height: 1.25;
+}
+
+@media (min-width: 769px) {
+    .plano-texto {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        min-height: 128px;
+    }
+}
+
+@media (max-width: 768px) {
+    .plano-texto {
+        min-height: 0;
+    }
+}
+/* Minimal visual refresh */
+:root {
+    --primary-blue: #4e85a8;
+    --dark-bg: #050607;
+    --card-bg: #101214;
+    --text-light: #e4e7e9;
+    --text-gray: #858b91;
+}
+
+body {
+    background: #050607;
+    color: var(--text-light);
+}
+
+header {
+    background: rgba(5, 6, 7, 0.96);
+    border-bottom: 1px solid #202428;
+    backdrop-filter: none;
+}
+
+nav ul {
+    gap: 32px;
+}
+
+nav ul li a {
+    color: #b8bec4;
+    font-size: 0.95rem;
+}
+
+nav ul li a:hover,
+.highlight {
+    color: #8fb8d0;
+}
+
+.hero,
+.planos-labia,
+.crm-funnel-section,
+.solutions,
+.lp-section,
+.ferramentas-section,
+.prompt-simples-section {
+    background: #050607;
+}
+
+.hero {
+    padding: 72px 0 76px;
+}
+
+h1,
+.section-title,
+.planos-labia h2 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.hero-text p,
+.ferramentas-intro,
+.crm-funnel-text p,
+.prompt-simples-description {
+    color: #858b91;
+}
+
+.hero-teste {
+    color: #73797e;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+#logoprincipal img {
+    animation: none !important;
+    opacity: 1;
+}
+
+.btn-top,
+.btn-main,
+.btn-teste,
+.plano-premium .btn-teste,
+.btn-suporte,
+.btn-continuar,
+.btn-copy-prompt,
+.btn-gemini,
+.btn-whatsapp-impl {
+    background: #17445f;
+    border: 1px solid #2c617f;
+    border-radius: 5px;
+    box-shadow: none;
+    color: #edf2f5;
+    font-weight: 600;
+    letter-spacing: 0;
+    animation: none;
+}
+
+.btn-top::before,
+.plano-premium .btn-teste::before,
+.btn-whatsapp-impl::before {
+    content: none;
+}
+
+.btn-top:hover,
+.btn-main:hover,
+.btn-teste:hover,
+.plano-premium .btn-teste:hover,
+.btn-suporte:hover,
+.btn-continuar:hover,
+.btn-copy-prompt:hover,
+.btn-gemini:hover,
+.btn-whatsapp-impl:hover {
+    background: #215a7a;
+    box-shadow: none;
+    transform: none;
+}
+
+.btn-clear-prompt {
+    background: transparent;
+    border: 1px solid #30363b;
+    border-radius: 5px;
+    color: #aeb5bb;
+}
+
+.btn-clear-prompt:hover {
+    background: #14181b;
+    border-color: #4a535b;
+    transform: none;
+}
+
+.plano,
+.planos-labia.show .plano:nth-child(1),
+.planos-labia.show .plano:nth-child(2),
+.planos-labia.show .plano:nth-child(3) {
+    animation: none !important;
+    filter: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+}
+
+.plano::before {
+    display: none;
+}
+
+.plano:hover,
+.plano:hover::before {
+    filter: none;
+    transform: none;
+}
+
+.plano-visual,
+.plano img {
+    border-radius: 9px;
+}
+
+.plano-visual {
+    border: 1px solid #252a2e;
+}
+
+.plano img,
+.plano img:hover {
+    box-shadow: none;
+    transform: none;
+}
+
+.plano-texto h3 {
+    color: #a2a8ad;
+}
+
+.plano-texto p,
+.planos-obs {
+    color: #6f767c;
+}
+
+.btn-subtext {
+    color: #6d8492;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.crm-funnel-images img,
+.ferramentas-video,
+.ferramenta-item,
+.lp-carousel {
+    border-color: #24292d;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.solution-card,
+.lp-card {
+    background: #101214;
+    border: 1px solid #24292d;
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 32px;
+}
+
+.solution-card:hover,
+.ferramenta-item:hover {
+    box-shadow: none;
+    transform: none;
+}
+
+.ferramenta-item {
+    background: #101214;
+    transition: border-color 0.2s ease;
+}
+
+.ferramenta-item:hover {
+    border-color: #3a474f;
+}
+
+.ferramenta-item:hover img {
+    transform: none;
+}
+
+.lp-card {
+    border-bottom: 1px solid #24292d;
+}
+
+.lp-carousel-btn {
+    background: #101214;
+    border: 1px solid #30373c;
+    border-radius: 5px;
+    color: #c5cbd0;
+}
+
+.lp-carousel-btn:hover {
+    background: #1a2024;
+    transform: translateY(-50%);
+}
+
+.prompt-simples-card {
+    background: #101214;
+    border: 1px solid #272c30;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.prompt-step-title {
+    background: #15191c;
+    border-left-color: #4e85a8;
+    border-radius: 4px;
+}
+
+.prompt-field input,
+.prompt-field textarea,
+.prompt-field select,
+.prompt-gerado-output,
+.prompt-ai-extra-input,
+.prompt-field input:not(.example-value),
+.prompt-field textarea:not(.example-value),
+.prompt-field select:not(.example-value),
+.prompt-ai-extra-input:not(.example-value) {
+    background: #0b0e10;
+    border-color: #2b3136;
+    border-radius: 5px;
+    box-shadow: none;
+    color: #d5d9dc;
+}
+
+.prompt-field input:focus,
+.prompt-field textarea:focus,
+.prompt-field select:focus,
+.prompt-gerado-output:focus,
+.prompt-ai-extra-input:focus {
+    border-color: #4e85a8;
+    box-shadow: 0 0 0 2px rgba(78, 133, 168, 0.16);
+}
+
+.prompt-impl-box,
+.prompt-generator-note {
+    background: #101417;
+    border-color: #283137;
+    border-radius: 6px;
+}
+
+.prompt-impl-box p,
+.prompt-generator-note p {
+    color: #9da4a9;
+}
+
+.modal {
+    background: rgba(0, 0, 0, 0.86);
+}
+
+.modal-content {
+    background: #101214;
+    border: 1px solid #30383e;
+    border-radius: 8px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+}
+
+.modal-highlight {
+    background: #15191c;
+    border: 1px solid #30383e;
+    border-radius: 6px;
+}
+
+.modal-highlight p,
+.modal-content h2 {
+    color: #a9c5d6;
+}
+
+.modal-warning {
+    background: #171613;
+    border-left-color: #817145;
+    color: #b9ac7f;
+}
+
+footer {
+    background: #050607;
+    border-top-color: #202428;
+}
+
+footer h4 {
+    color: #9ebacd;
+}
+
+footer p,
+footer a {
+    color: #7e858b;
+}
+/* Light editorial visual refresh */
+:root {
+    --primary-blue: #1d73b7;
+    --dark-bg: #f7f8fa;
+    --card-bg: #ffffff;
+    --text-light: #17212b;
+    --text-gray: #6f7881;
+}
+
+body {
+    background: #f7f8fa;
+    color: #17212b;
+}
+
+header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom-color: #e4e7ea;
+}
+
+nav ul li a {
+    color: #59626a;
+}
+
+nav ul li a:hover,
+.highlight {
+    color: #1d73b7;
+}
+
+.hero,
+.planos-labia,
+.ferramentas-section,
+.solutions,
+.prompt-simples-section {
+    background: #f7f8fa;
+}
+
+.crm-funnel-section,
+.lp-section {
+    background: #ffffff;
+}
+
+.hero {
+    padding: 96px 0 104px;
+}
+
+h1,
+.section-title,
+.planos-labia h2 {
+    color: #17212b;
+}
+
+.hero-text p,
+.ferramentas-intro,
+.crm-funnel-text p,
+.prompt-simples-description {
+    color: #74808a;
+}
+
+.hero-teste {
+    color: #68727b;
+}
+
+.btn-top,
+.btn-main,
+.btn-teste,
+.plano-premium .btn-teste,
+.btn-suporte,
+.btn-continuar,
+.btn-copy-prompt,
+.btn-gemini,
+.btn-whatsapp-impl {
+    background: #1d73b7;
+    border-color: #1d73b7;
+    color: #ffffff;
+}
+
+.btn-top:hover,
+.btn-main:hover,
+.btn-teste:hover,
+.plano-premium .btn-teste:hover,
+.btn-suporte:hover,
+.btn-continuar:hover,
+.btn-copy-prompt:hover,
+.btn-gemini:hover,
+.btn-whatsapp-impl:hover {
+    background: #155d98;
+    border-color: #155d98;
+}
+
+.btn-clear-prompt {
+    background: #ffffff;
+    border-color: #ccd3d8;
+    color: #5d6871;
+}
+
+.btn-clear-prompt:hover {
+    background: #f1f3f5;
+    border-color: #adb8c0;
+}
+
+.plano-visual {
+    border-color: #e2e6e9;
+    box-shadow: 0 10px 24px rgba(32, 47, 58, 0.08);
+}
+
+.plano-texto h3 {
+    color: #3c464d;
+}
+
+.plano-texto p,
+.planos-obs {
+    color: #737d85;
+}
+
+.btn-subtext {
+    color: #6e7c87;
+}
+
+.crm-funnel-images img,
+.ferramentas-video,
+.ferramenta-item,
+.lp-carousel {
+    background: #ffffff;
+    border-color: #e1e5e8;
+    box-shadow: 0 8px 22px rgba(32, 47, 58, 0.06);
+}
+
+.solution-card,
+.lp-card {
+    background: #ffffff;
+    border-color: #e1e5e8;
+    color: #202a32;
+}
+
+.solution-card p,
+.lp-card p {
+    color: #74808a;
+}
+
+.ferramenta-item {
+    background: #ffffff;
+}
+
+.ferramenta-item:hover {
+    border-color: #cbd5dc;
+}
+
+.lp-carousel-btn {
+    background: #ffffff;
+    border-color: #d9dfe3;
+    color: #53606a;
+}
+
+.lp-carousel-btn:hover {
+    background: #f2f5f7;
+}
+
+.prompt-simples-card {
+    background: #ffffff;
+    border-color: #e0e5e8;
+    box-shadow: 0 10px 30px rgba(32, 47, 58, 0.06);
+}
+
+.prompt-step-title {
+    background: #f3f6f8;
+    border-left-color: #1d73b7;
+    color: #33404a;
+}
+
+.prompt-step-help,
+.prompt-field-meta {
+    color: #74808a;
+}
+
+.prompt-field label,
+.prompt-ai-extra-box label {
+    color: #3d4851;
+}
+
+.prompt-field input,
+.prompt-field textarea,
+.prompt-field select,
+.prompt-gerado-output,
+.prompt-ai-extra-input,
+.prompt-field input:not(.example-value),
+.prompt-field textarea:not(.example-value),
+.prompt-field select:not(.example-value),
+.prompt-ai-extra-input:not(.example-value) {
+    background: #ffffff;
+    border-color: #d8dee2;
+    color: #35414a;
+}
+
+.prompt-field input.example-value,
+.prompt-field textarea.example-value,
+.prompt-ai-extra-input.example-value {
+    color: #89939a;
+}
+
+.prompt-field input:focus,
+.prompt-field textarea:focus,
+.prompt-field select:focus,
+.prompt-gerado-output:focus,
+.prompt-ai-extra-input:focus {
+    border-color: #70a8d0;
+    box-shadow: 0 0 0 2px rgba(29, 115, 183, 0.12);
+}
+
+.prompt-field-icon {
+    background: #eaf3f9;
+    color: #357daf;
+}
+
+.prompt-impl-box,
+.prompt-generator-note {
+    background: #f7fafc;
+    border-color: #dce5ea;
+}
+
+.prompt-impl-box p,
+.prompt-generator-note p {
+    color: #69767f;
+}
+
+.prompt-copy-feedback,
+.prompt-ai-feedback {
+    color: #2774a7;
+}
+
+.modal {
+    background: rgba(21, 31, 39, 0.34);
+}
+
+.modal-content {
+    background: #ffffff;
+    border-color: #dde3e7;
+    color: #2c3740;
+    box-shadow: 0 20px 48px rgba(30, 43, 52, 0.18);
+}
+
+.modal-content p,
+.modal-tools {
+    color: #66727b;
+}
+
+.modal-content strong {
+    color: #2c3740;
+}
+
+.modal-highlight {
+    background: #f4f8fa;
+    border-color: #d9e4ea;
+}
+
+.modal-highlight p,
+.modal-content h2 {
+    color: #286e9e;
+}
+
+.modal-warning {
+    background: #fbf9f2;
+    border-left-color: #c8ad60;
+    color: #806c35;
+}
+
+footer {
+    background: #ffffff;
+    border-top-color: #e2e6e9;
+}
+
+footer h4 {
+    color: #3b78a0;
+}
+
+footer p,
+footer a {
+    color: #77818a;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 54px 0 64px;
+    }
+}
+/* Keep hero benefits together on desktop */
+.hero-teste {
+    font-size: 0.7rem;
+    letter-spacing: -0.025em;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .hero-teste {
+        font-size: 0.75rem;
+        letter-spacing: 0;
+        white-space: normal;
+    }
+}
+/* Tighter transition from the hero to the plans section */
+.hero {
+    padding: 56px 0 46px;
+}
+
+.planos-labia {
+    padding-top: 48px;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 38px 0 34px;
+    }
+
+    .planos-labia {
+        padding-top: 40px;
+    }
+}
+/* Match carousel canvas to the light page theme */
+.lp-carousel,
+.lp-carousel-item img {
+    background: #f7f8fa;
+}
+
+.lp-carousel-item img {
+    border-radius: 7px;
+}
+/* Slightly larger hero logo on desktop */
+@media (min-width: 769px) {
+    #logoprincipal img {
+        width: 76%;
+        max-width: 520px;
     }
 }
