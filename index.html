@@ -139,8 +139,12 @@
                 <p>Resultado: mais previsibilidade comercial, menos perda de oportunidades e crescimento consistente.</p>
             </div>
             <div class="crm-funnel-images">
-                <img src="/abc/crm1.jpg" alt="Painel de CRM" loading="lazy" decoding="async">
-                <img src="/abc/crm2.jpg" alt="Funil de vendas" loading="lazy" decoding="async">
+                <button class="crm-image-zoom" type="button" aria-label="Ampliar imagem do Painel de CRM">
+                    <img src="/abc/crm1.jpg" alt="Painel de CRM" loading="lazy" decoding="async">
+                </button>
+                <button class="crm-image-zoom" type="button" aria-label="Ampliar imagem do Funil de vendas">
+                    <img src="/abc/crm2.jpg" alt="Funil de vendas" loading="lazy" decoding="async">
+                </button>
             </div>
         </div>
     </section>    
@@ -692,6 +696,7 @@
         const ferramentaModalImg = document.getElementById('ferramentaModalImg');
         const ferramentaModalClose = ferramentaModal ? ferramentaModal.querySelector('.ferramenta-modal-close') : null;
         const ferramentaImgs = document.querySelectorAll('.ferramenta-item img');
+        const crmFunnelButtons = document.querySelectorAll('.crm-image-zoom');
         const ferramentasPreviewVideo = document.getElementById('ferramentasPreviewVideo');
         const ferramentaVideoModal = document.getElementById('ferramentaVideoModal');
         const ferramentaModalVideo = document.getElementById('ferramentaModalVideo');
@@ -707,13 +712,24 @@
             }
         };
 
-        if (ferramentaModal && ferramentaModalImg && ferramentaModalClose && ferramentaImgs.length) {
+        if (ferramentaModal && ferramentaModalImg && ferramentaModalClose && (ferramentaImgs.length || crmFunnelButtons.length)) {
+            const openFerramentaImage = (img) => {
+                ferramentaModalImg.src = img.src;
+                ferramentaModalImg.alt = img.alt || 'Imagem ampliada';
+                ferramentaModal.classList.add('active');
+                ferramentaModal.setAttribute('aria-hidden', 'false');
+            };
+
             ferramentaImgs.forEach((img) => {
                 img.addEventListener('click', () => {
-                    ferramentaModalImg.src = img.src;
-                    ferramentaModalImg.alt = img.alt || 'Imagem da ferramenta';
-                    ferramentaModal.classList.add('active');
-                    ferramentaModal.setAttribute('aria-hidden', 'false');
+                    openFerramentaImage(img);
+                });
+            });
+
+            crmFunnelButtons.forEach((button) => {
+                button.addEventListener('click', () => {
+                    const img = button.querySelector('img');
+                    if (img) openFerramentaImage(img);
                 });
             });
 
