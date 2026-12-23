@@ -1112,8 +1112,9 @@ footer p, footer a {
 }
 
 .header-logo-mobile img {
-    height: 35px;
-    width: auto;
+    height: 46px;
+    width: 46px;
+    object-fit: contain;
 }
 
 /* --- MENU HAMBURGER --- */
